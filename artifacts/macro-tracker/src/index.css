@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --app-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --app-font-serif: Georgia, serif;
+  --app-font-mono: Menlo, monospace;
+  
+  --radius: 1rem; /* Generous iOS-style rounding */
+
+  /* Teal/Mint Theme */
+  --background: 210 20% 98%; /* F2F2F7 - Apple light grey */
+  --foreground: 220 20% 10%; /* Very dark grey text */
+
+  --card: 0 0% 100%;
+  --card-foreground: 220 20% 10%;
+  --card-border: 220 13% 91%; /* Soft border */
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 20% 10%;
+  --popover-border: 220 13% 91%;
+
+  /* Teal 600 as Primary */
+  --primary: 173 80% 32%;
+  --primary-foreground: 0 0% 100%;
+  --primary-border: 173 80% 28%;
+
+  --secondary: 220 14% 96%;
+  --secondary-foreground: 220 20% 10%;
+  --secondary-border: 220 13% 91%;
+
+  --muted: 220 14% 96%;
+  --muted-foreground: 220 10% 45%;
+  --muted-border: 220 13% 91%;
+
+  --accent: 173 80% 32%;
+  --accent-foreground: 0 0% 100%;
+  --accent-border: 173 80% 28%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-border: 0 84% 50%;
+
+  --border: 220 13% 91%;
+  --input: 220 13% 91%;
+  --ring: 173 80% 32%;
+
+  --button-outline: rgba(0, 0, 0, 0.1);
+  --badge-outline: rgba(0, 0, 0, 0.05);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(0, 0, 0, 0.03);
+  --elevate-2: rgba(0, 0, 0, 0.08);
+
+  --shadow-2xs: 0px 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-xs: 0px 2px 4px rgba(0, 0, 0, 0.03);
+  --shadow-sm: 0px 4px 8px rgba(0, 0, 0, 0.04);
+  --shadow: 0px 8px 16px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0px 12px 24px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0px 16px 32px rgba(0, 0, 0, 0.07);
+  --shadow-xl: 0px 24px 48px rgba(0, 0, 0, 0.08);
+  --shadow-2xl: 0px 32px 64px rgba(0, 0, 0, 0.09);
+  
+  --tracking-normal: -0.01em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  /* Let's provide a dark mode just in case, though default is light */
+  --background: 220 20% 5%;
+  --foreground: 0 0% 98%;
+
+  --card: 220 20% 8%;
+  --card-foreground: 0 0% 98%;
+  --card-border: 220 20% 15%;
+
+  --popover: 220 20% 8%;
+  --popover-foreground: 0 0% 98%;
+  --popover-border: 220 20% 15%;
+
+  --primary: 173 80% 40%;
+  --primary-foreground: 220 20% 5%;
+  --primary-border: 173 80% 30%;
+
+  --secondary: 220 20% 15%;
+  --secondary-foreground: 0 0% 98%;
+  --secondary-border: 220 20% 20%;
+
+  --muted: 220 20% 15%;
+  --muted-foreground: 220 10% 60%;
+  --muted-border: 220 20% 20%;
+
+  --accent: 173 80% 40%;
+  --accent-foreground: 220 20% 5%;
+  --accent-border: 173 80% 30%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-border: 0 84% 50%;
+
+  --border: 220 20% 15%;
+  --input: 220 20% 15%;
+  --ring: 173 80% 40%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    /* Prevent overscroll bounce showing background on iOS */
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Custom utilities for PWA safe area */
+@layer utilities {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 20px);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 20px);
+  }
+  .h-safe-screen {
+    height: 100dvh; /* use dynamic viewport height for iOS */
+  }
+}
+
+/* Hide scrollbar for a cleaner iOS look */
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Macro Tracker"
+version = "1.0.0"
+id = "artifacts/macro-tracker"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23404
+
+[services.development]
+run = "pnpm --filter @workspace/macro-tracker run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/macro-tracker", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/macro-tracker/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23404"
+BASE_PATH = "/"
