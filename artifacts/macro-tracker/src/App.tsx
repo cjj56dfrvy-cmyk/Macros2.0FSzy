@@ -7,6 +7,7 @@ import Layout from '@/components/layout';
 import TodayPage from '@/pages/today';
 import FoodsPage from '@/pages/foods';
 import SettingsPage from '@/pages/settings';
+import HistoryPage from '@/pages/history';
 
 const queryClient = new QueryClient();
 
@@ -16,6 +17,7 @@ function Router() {
       <Switch>
         <Route path="/" component={TodayPage} />
         <Route path="/foods" component={FoodsPage} />
+        <Route path="/history" component={HistoryPage} />
         <Route path="/settings" component={SettingsPage} />
         <Route>
           <div className="flex items-center justify-center h-full text-muted-foreground">

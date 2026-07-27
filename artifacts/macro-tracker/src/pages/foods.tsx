@@ -3,7 +3,7 @@ import { Plus, X, Search, Edit2, Trash2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useFoods, Food } from "@/lib/store";
-import { cn } from "@/lib/utils";
+import { cn, parseDecimal } from "@/lib/utils";
 
 export default function FoodsPage() {
   const { foods, addFood, updateFood, deleteFood } = useFoods();
@@ -171,16 +171,22 @@ function FoodForm({ initialData, onSave, onClose }: { initialData: Food | null, 
 
   const isValid = name.trim() && servingLabel.trim() && calories !== "" && protein !== "" && carbs !== "" && fat !== "";
 
+  // Allow digits with optional single comma or period
+  const handleNumeric = (setter: (v: string) => void) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    const v = e.target.value;
+    if (/^[0-9]*[.,]?[0-9]*$/.test(v)) setter(v);
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!isValid) return;
     onSave({
       name: name.trim(),
       servingLabel: servingLabel.trim(),
-      calories: parseFloat(calories) || 0,
-      protein: parseFloat(protein) || 0,
-      carbs: parseFloat(carbs) || 0,
-      fat: parseFloat(fat) || 0,
+      calories: parseDecimal(calories),
+      protein: parseDecimal(protein),
+      carbs: parseDecimal(carbs),
+      fat: parseDecimal(fat),
     });
   };
 
@@ -220,12 +226,13 @@ function FoodForm({ initialData, onSave, onClose }: { initialData: Food | null, 
 
         <div className="space-y-1.5">
           <label className="text-sm font-semibold text-muted-foreground ml-1">Calories</label>
-          <input 
-            type="text" 
+          <input
+            type="text"
             inputMode="decimal"
-            placeholder="0" 
+            placeholder="0"
             value={calories}
-            onChange={(e) => setCalories(e.target.value)}
+            onChange={handleNumeric(setCalories)}
+            onFocus={(e) => e.target.select()}
             className="w-full bg-secondary text-foreground px-4 py-3.5 rounded-xl outline-none focus:ring-2 focus:ring-primary/50 transition-all font-bold text-lg"
             required
           />
@@ -234,36 +241,39 @@ function FoodForm({ initialData, onSave, onClose }: { initialData: Food | null, 
         <div className="grid grid-cols-3 gap-3">
           <div className="space-y-1.5">
             <label className="text-[11px] uppercase font-bold text-muted-foreground ml-1">Protein (g)</label>
-            <input 
-              type="text" 
+            <input
+              type="text"
               inputMode="decimal"
-              placeholder="0" 
+              placeholder="0"
               value={protein}
-              onChange={(e) => setProtein(e.target.value)}
+              onChange={handleNumeric(setProtein)}
+              onFocus={(e) => e.target.select()}
               className="w-full bg-secondary text-foreground px-4 py-3 rounded-xl outline-none focus:ring-2 focus:ring-primary/50 transition-all font-medium text-center"
               required
             />
           </div>
           <div className="space-y-1.5">
             <label className="text-[11px] uppercase font-bold text-muted-foreground ml-1">Carbs (g)</label>
-            <input 
-              type="text" 
+            <input
+              type="text"
               inputMode="decimal"
-              placeholder="0" 
+              placeholder="0"
               value={carbs}
-              onChange={(e) => setCarbs(e.target.value)}
+              onChange={handleNumeric(setCarbs)}
+              onFocus={(e) => e.target.select()}
               className="w-full bg-secondary text-foreground px-4 py-3 rounded-xl outline-none focus:ring-2 focus:ring-primary/50 transition-all font-medium text-center"
               required
             />
           </div>
           <div className="space-y-1.5">
             <label className="text-[11px] uppercase font-bold text-muted-foreground ml-1">Fat (g)</label>
-            <input 
-              type="text" 
+            <input
+              type="text"
               inputMode="decimal"
-              placeholder="0" 
+              placeholder="0"
               value={fat}
-              onChange={(e) => setFat(e.target.value)}
+              onChange={handleNumeric(setFat)}
+              onFocus={(e) => e.target.select()}
               className="w-full bg-secondary text-foreground px-4 py-3 rounded-xl outline-none focus:ring-2 focus:ring-primary/50 transition-all font-medium text-center"
               required
             />

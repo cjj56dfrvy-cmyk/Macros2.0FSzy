@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useSettings } from "@/lib/store";
+import { parseDecimal } from "@/lib/utils";
 
 export default function SettingsPage() {
   const { settings, updateSettings } = useSettings();
@@ -19,10 +20,10 @@ export default function SettingsPage() {
   }, [settings]);
 
   const handleBlur = () => {
-    const minC = parseInt(calMin) || 0;
-    const maxC = parseInt(calMax) || 0;
-    const minP = parseInt(proMin) || 0;
-    const maxP = parseInt(proMax) || 0;
+    const minC = Math.round(parseDecimal(calMin));
+    const maxC = Math.round(parseDecimal(calMax));
+    const minP = Math.round(parseDecimal(proMin));
+    const maxP = Math.round(parseDecimal(proMax));
     
     // Ensure max is never less than min
     updateSettings({
@@ -49,12 +50,13 @@ export default function SettingsPage() {
             <div className="flex-1 space-y-1.5">
               <label className="text-[11px] uppercase font-bold text-muted-foreground ml-1">Minimum</label>
               <div className="relative">
-                <input 
-                  type="text" 
-                  inputMode="numeric"
+                <input
+                  type="text"
+                  inputMode="decimal"
                   value={calMin}
-                  onChange={(e) => setCalMin(e.target.value)}
+                  onChange={(e) => { if (/^[0-9]*[.,]?[0-9]*$/.test(e.target.value)) setCalMin(e.target.value); }}
                   onBlur={handleBlur}
+                  onFocus={(e) => e.target.select()}
                   className="w-full bg-secondary text-foreground pl-4 pr-10 py-3 rounded-xl outline-none focus:ring-2 focus:ring-primary/50 transition-all font-semibold"
                 />
                 <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-muted-foreground">kcal</span>
@@ -64,12 +66,13 @@ export default function SettingsPage() {
             <div className="flex-1 space-y-1.5">
               <label className="text-[11px] uppercase font-bold text-muted-foreground ml-1">Maximum</label>
               <div className="relative">
-                <input 
-                  type="text" 
-                  inputMode="numeric"
+                <input
+                  type="text"
+                  inputMode="decimal"
                   value={calMax}
-                  onChange={(e) => setCalMax(e.target.value)}
+                  onChange={(e) => { if (/^[0-9]*[.,]?[0-9]*$/.test(e.target.value)) setCalMax(e.target.value); }}
                   onBlur={handleBlur}
+                  onFocus={(e) => e.target.select()}
                   className="w-full bg-secondary text-foreground pl-4 pr-10 py-3 rounded-xl outline-none focus:ring-2 focus:ring-primary/50 transition-all font-semibold"
                 />
                 <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-muted-foreground">kcal</span>
@@ -84,12 +87,13 @@ export default function SettingsPage() {
             <div className="flex-1 space-y-1.5">
               <label className="text-[11px] uppercase font-bold text-muted-foreground ml-1">Minimum</label>
               <div className="relative">
-                <input 
-                  type="text" 
-                  inputMode="numeric"
+                <input
+                  type="text"
+                  inputMode="decimal"
                   value={proMin}
-                  onChange={(e) => setProMin(e.target.value)}
+                  onChange={(e) => { if (/^[0-9]*[.,]?[0-9]*$/.test(e.target.value)) setProMin(e.target.value); }}
                   onBlur={handleBlur}
+                  onFocus={(e) => e.target.select()}
                   className="w-full bg-secondary text-foreground pl-4 pr-8 py-3 rounded-xl outline-none focus:ring-2 focus:ring-primary/50 transition-all font-semibold"
                 />
                 <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-muted-foreground">g</span>
@@ -99,12 +103,13 @@ export default function SettingsPage() {
             <div className="flex-1 space-y-1.5">
               <label className="text-[11px] uppercase font-bold text-muted-foreground ml-1">Maximum</label>
               <div className="relative">
-                <input 
-                  type="text" 
-                  inputMode="numeric"
+                <input
+                  type="text"
+                  inputMode="decimal"
                   value={proMax}
-                  onChange={(e) => setProMax(e.target.value)}
+                  onChange={(e) => { if (/^[0-9]*[.,]?[0-9]*$/.test(e.target.value)) setProMax(e.target.value); }}
                   onBlur={handleBlur}
+                  onFocus={(e) => e.target.select()}
                   className="w-full bg-secondary text-foreground pl-4 pr-8 py-3 rounded-xl outline-none focus:ring-2 focus:ring-primary/50 transition-all font-semibold"
                 />
                 <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-muted-foreground">g</span>

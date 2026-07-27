@@ -149,6 +149,40 @@ export function useDailyLog(dateStr: string) {
   return { log, addEntry, deleteEntry, clearDay };
 }
 
+export type HistoryDay = {
+  date: string; // YYYY-MM-DD
+  archivedAt: number;
+  entries: LogEntry[];
+  totals: {
+    calories: number;
+    protein: number;
+    carbs: number;
+    fat: number;
+  };
+};
+
+export function useHistory() {
+  const key = 'macro_history';
+  const [history, setHistoryState] = useState<HistoryDay[]>(() => getStored(key, []));
+
+  useEffect(() => {
+    return subscribe(key, () => setHistoryState(getStored(key, [])));
+  }, []);
+
+  const saveDay = useCallback((day: HistoryDay) => {
+    const current = getStored<HistoryDay[]>(key, []);
+    const filtered = current.filter(d => d.date !== day.date);
+    setStored(key, [day, ...filtered]);
+  }, []);
+
+  const deleteDay = useCallback((date: string) => {
+    const current = getStored<HistoryDay[]>(key, []);
+    setStored(key, current.filter(d => d.date !== date));
+  }, []);
+
+  return { history, saveDay, deleteDay };
+}
+
 export function getTodayDateString() {
   const d = new Date();
   const year = d.getFullYear();

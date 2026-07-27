@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { CalendarHeart, BookOpen, Settings2 } from "lucide-react";
+import { CalendarHeart, BookOpen, Settings2, Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -8,6 +8,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const tabs = [
     { path: "/", label: "Today", icon: CalendarHeart },
     { path: "/foods", label: "Foods", icon: BookOpen },
+    { path: "/history", label: "History", icon: Clock },
     { path: "/settings", label: "Settings", icon: Settings2 },
   ];
 
